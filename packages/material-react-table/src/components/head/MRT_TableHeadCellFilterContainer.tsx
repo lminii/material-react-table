@@ -24,6 +24,7 @@ export const MRT_TableHeadCellFilterContainer = <TData extends MRT_RowData>({
 }: MRT_TableHeadCellFilterContainerProps<TData>) => {
   const {
     options: { columnFilterDisplayMode },
+    refs: { isRestoringPersistedState },
     state,
   } = table;
   const { showColumnFilters } = state;
@@ -33,6 +34,8 @@ export const MRT_TableHeadCellFilterContainer = <TData extends MRT_RowData>({
 
   return (
     <Collapse
+      enter={!isRestoringPersistedState.current}
+      exit={!isRestoringPersistedState.current}
       in={showColumnFilters || columnFilterDisplayMode === 'popover'}
       mountOnEnter
       unmountOnExit

@@ -1,7 +1,7 @@
 ---
 name: state-and-server-data
 description: >
-  Control Material React Table V4 state with initialState, the state option plus on*Change callbacks, MRT_Updater handlers, table.getState and table.state, and move filtering, sorting, pagination, grouping, or expanding to the server with manual* options and rowCount. Load for controlled tables, persisted state, side effects on state change, TanStack Query integration, or infinite scrolling.
+  Control Material React Table V4 state with initialState, the state option plus on*Change callbacks, MRT_Updater handlers, table.getState and table.state, persistState and table.resetPersistedState for saving state in localStorage or sessionStorage, and move filtering, sorting, pagination, grouping, or expanding to the server with manual* options and rowCount. Load for controlled tables, persisted state, side effects on state change, TanStack Query integration, or infinite scrolling.
 metadata:
   type: framework
   library: '@lminii/material-react-table'
@@ -96,20 +96,20 @@ const table = useMaterialReactTable({ columns, data })
 ### Persist state
 
 ```tsx
-const [columnVisibility, setColumnVisibility] = useState<MRT_VisibilityState>(
-  () => JSON.parse(localStorage.getItem('people-columns') ?? '{}'),
-)
-useEffect(() => {
-  localStorage.setItem('people-columns', JSON.stringify(columnVisibility))
-}, [columnVisibility])
-
 const table = useMaterialReactTable({
   columns,
   data,
-  state: { columnVisibility },
-  onColumnVisibilityChange: setColumnVisibility,
+  persistState: {
+    key: 'people-table',
+    slices: ['columnOrder', 'columnVisibility', 'sorting'], //optional
+    storage: 'sessionStorage', //optional, defaults to 'localStorage'
+  },
 })
+
+<Button onClick={() => table.resetPersistedState()}>Reset layout</Button>
 ```
+
+`persistState` restores the saved slices after mount and saves them on every change. The default `slices` are `columnOrder`, `columnPinning`, `columnSizing`, `columnVisibility`, `density`, and `sorting`. Saved values for columns that no longer exist are ignored, and `pagination` restores only the page size. `table.resetPersistedState()` resets the saved slices to `initialState`. Use a `state` plus `on*Change` pair instead when the state must live on a server or in the URL.
 
 ## Common Mistakes
 

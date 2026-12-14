@@ -37,7 +37,7 @@ const skillData: SkillRow[] = [
   {
     skill: 'state-and-server-data',
     loadFor:
-      'Controlled state, on*Change callbacks, manual* options, rowCount, and TanStack Query integration.',
+      'Controlled state, on*Change callbacks, persistState, manual* options, rowCount, and TanStack Query integration.',
   },
   {
     skill: 'editing',

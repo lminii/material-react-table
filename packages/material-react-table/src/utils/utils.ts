@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect } from 'react';
 import { type DropdownOption } from '../types';
 
 export const parseFromValuesOrFunc = <T, U>(
@@ -32,3 +33,6 @@ export const getValueAndLabel = (
   }
   return { label, value };
 };
+
+export const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;

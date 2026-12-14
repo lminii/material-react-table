@@ -8,6 +8,7 @@ import { getMRT_RowPinningColumnDef } from './display-columns/getMRT_RowPinningC
 import { getMRT_RowSelectColumnDef } from './display-columns/getMRT_RowSelectColumnDef';
 import { getMRT_RowSpacerColumnDef } from './display-columns/getMRT_RowSpacerColumnDef';
 import { useMRT_Effects } from './useMRT_Effects';
+import { useMRT_PersistState } from './useMRT_PersistState';
 import {
   mrtFeatures,
   mrtFeaturesWithoutFacetedValues,
@@ -79,8 +80,8 @@ export const useMRT_TableInstance = <TData extends MRT_RowData>(
 
   definedTableOptions.initialState = initialState;
 
-  //MRT-owned state lives in the table store; the previous render's state feeds
-  //the option transforms below, falling back to the initial state on first render
+  //MRT-owned state lives in the table store; its live state feeds the option
+  //transforms below, falling back to the initial state on first render
   const controlledState = definedTableOptions.state;
   definedTableOptions.state = {
     columnResizing: {} as MRT_ColumnResizingState,
@@ -92,7 +93,7 @@ export const useMRT_TableInstance = <TData extends MRT_RowData>(
     pagination: { pageIndex: 0, pageSize: 10 },
     showSkeletons: false,
     ...initialState,
-    ...tableRef.current?.state,
+    ...tableRef.current?.getState(),
     ...controlledState,
   };
 
@@ -176,6 +177,7 @@ export const useMRT_TableInstance = <TData extends MRT_RowData>(
   tableRef.current = table;
 
   useMRT_Effects(table);
+  useMRT_PersistState(table);
 
   return table;
 };

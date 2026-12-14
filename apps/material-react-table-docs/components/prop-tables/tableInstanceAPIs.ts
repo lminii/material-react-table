@@ -635,9 +635,9 @@ export const tableInstanceAPIs: TableInstanceAPI[] = [
   },
   {
     tableInstanceAPI: 'refs',
-    type: '{ actionCellRef: RefObject<HTMLTableCellElement | null>; bottomToolbarRef: RefObject<HTMLDivElement | null>; editInputRefs: RefObject<null | Record<string, HTMLInputElement>>; filterInputRefs: RefObject<null | Record<string, HTMLInputElement>>; lastSelectedRowId: RefObject<null | string>; searchInputRef: RefObject<HTMLInputElement | null>; tableContainerRef: RefObject<HTMLDivElement | null>; tableFooterRef: RefObject<HTMLTableSectionElement | null>; tableHeadCellRefs: RefObject<null | Record<string, HTMLTableCellElement>>; tableHeadRef: RefObject<HTMLTableSectionElement | null>; tablePaperRef: RefObject<HTMLDivElement | null>; topToolbarRef: RefObject<HTMLDivElement | null>; }',
+    type: '{ actionCellRef: RefObject<HTMLTableCellElement | null>; bottomToolbarRef: RefObject<HTMLDivElement | null>; editInputRefs: RefObject<null | Record<string, HTMLInputElement>>; filterInputRefs: RefObject<null | Record<string, HTMLInputElement>>; isRestoringPersistedState: RefObject<boolean>; lastSelectedRowId: RefObject<null | string>; persistedSort: RefObject<undefined | { globalFilter: unknown }>; searchInputRef: RefObject<HTMLInputElement | null>; tableContainerRef: RefObject<HTMLDivElement | null>; tableFooterRef: RefObject<HTMLTableSectionElement | null>; tableHeadCellRefs: RefObject<null | Record<string, HTMLTableCellElement>>; tableHeadRef: RefObject<HTMLTableSectionElement | null>; tablePaperRef: RefObject<HTMLDivElement | null>; topToolbarRef: RefObject<HTMLDivElement | null>; }',
     description:
-      'React refs to the DOM elements MRT renders: the paper, container, head, footer, and toolbars, plus the search, filter, and edit inputs, the action cell, the head cells, and the id of the last selected row.',
+      'React refs to the DOM elements MRT renders: the paper, container, head, footer, and toolbars, plus the search, filter, and edit inputs, the action cell, the head cells, and the id of the last selected row. `isRestoringPersistedState` and `persistedSort` are for internal use by `persistState`.',
     link: '',
     linkText: '',
   },
@@ -744,6 +744,14 @@ export const tableInstanceAPIs: TableInstanceAPI[] = [
       'Resets `pagination` to `initialState.pagination`. Pass `true` to ignore initial state and reset to `{ pageIndex: 0, pageSize: 10 }`.',
     link: 'https://tanstack.com/table/v9/docs/framework/react/guide/pagination',
     linkText: 'TanStack Table Pagination Docs',
+  },
+  {
+    tableInstanceAPI: 'resetPersistedState',
+    type: '() => void',
+    description:
+      'Resets every slice in `persistState.slices` to its initial value. The table then saves those values. Does nothing when `persistState` is not set.',
+    link: '/docs/guides/state-management#persistent-state',
+    linkText: 'MRT State Management Docs',
   },
   {
     tableInstanceAPI: 'resetRowPinning',

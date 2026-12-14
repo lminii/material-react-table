@@ -61,8 +61,11 @@ export const useMRT_Effects = <TData extends MRT_RowData>(
   //recalculate column order when columns change or features are toggled on/off
   useEffect(() => {
     if (totalColumnCount !== columnOrder.length) {
-      table.setColumnOrder(
-        getDefaultColumnOrderIds({ ...table.options, state: table.state }),
+      table.setColumnOrder((old) =>
+        getDefaultColumnOrderIds({
+          ...table.options,
+          state: { ...table.getState(), columnOrder: old },
+        }),
       );
     }
   }, [totalColumnCount]);
@@ -88,11 +91,20 @@ export const useMRT_Effects = <TData extends MRT_RowData>(
     }
   }, [sorting]);
 
+  const previousGlobalFilter = useRef(globalFilter);
+  const persistedSort = table.refs.persistedSort.current;
   useEffect(() => {
+    //a run from a render before persistState set the sort must not change it
+    if (persistedSort !== table.refs.persistedSort.current) return;
+    const hadGlobalFilter = !!previousGlobalFilter.current;
+    previousGlobalFilter.current = globalFilter;
+    //a sort set by persistState stays until the global filter changes
+    if (persistedSort && globalFilter === persistedSort.globalFilter) return;
+    table.refs.persistedSort.current = undefined;
     if (!getCanRankRows(table)) return;
     if (globalFilter) {
       table.setSorting([]);
-    } else {
+    } else if (hadGlobalFilter) {
       table.setSorting(() => appliedSort.current || []);
     }
   }, [globalFilter]);

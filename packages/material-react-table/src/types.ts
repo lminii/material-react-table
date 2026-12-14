@@ -588,6 +588,28 @@ export interface MRT_Localization {
 
 export type MRT_PaginationState = PaginationState;
 
+export interface MRT_PersistStateOptions {
+  key: string;
+  slices?: MRT_PersistStateSlice[];
+  storage?: 'localStorage' | 'sessionStorage';
+}
+
+export type MRT_PersistStateSlice =
+  | 'columnFilterFns'
+  | 'columnFilters'
+  | 'columnOrder'
+  | 'columnPinning'
+  | 'columnSizing'
+  | 'columnVisibility'
+  | 'density'
+  | 'globalFilter'
+  | 'globalFilterFn'
+  | 'grouping'
+  | 'pagination'
+  | 'showColumnFilters'
+  | 'showGlobalFilter'
+  | 'sorting';
+
 export type MRT_Row<TData extends MRT_RowData> = Omit<
   Row<MRT_Features, TData>,
   | '_valuesCache'
@@ -716,7 +738,9 @@ export type MRT_TableInstance<TData extends MRT_RowData> = Omit<
     bottomToolbarRef: RefObject<HTMLDivElement | null>;
     editInputRefs: RefObject<null | Record<string, HTMLInputElement>>;
     filterInputRefs: RefObject<null | Record<string, HTMLInputElement>>;
+    isRestoringPersistedState: RefObject<boolean>;
     lastSelectedRowId: RefObject<null | string>;
+    persistedSort: RefObject<undefined | { globalFilter: unknown }>;
     searchInputRef: RefObject<HTMLInputElement | null>;
     tableContainerRef: RefObject<HTMLDivElement | null>;
     tableFooterRef: RefObject<HTMLTableSectionElement | null>;
@@ -725,6 +749,7 @@ export type MRT_TableInstance<TData extends MRT_RowData> = Omit<
     tablePaperRef: RefObject<HTMLDivElement | null>;
     topToolbarRef: RefObject<HTMLDivElement | null>;
   };
+  resetPersistedState: () => void;
   setActionCell: Dispatch<SetStateAction<MRT_Cell<TData> | null>>;
   setColumnFilterFns: Dispatch<SetStateAction<MRT_ColumnFilterFnsState>>;
   setCreatingRow: Dispatch<SetStateAction<MRT_Row<TData> | null | true>>;
@@ -1141,6 +1166,13 @@ export interface MRT_TableOptions<TData extends MRT_RowData>
   onShowGlobalFilterChange?: OnChangeFn<boolean>;
   onShowToolbarDropZoneChange?: OnChangeFn<boolean>;
   paginationDisplayMode?: 'custom' | 'default' | 'pages';
+  /**
+   * Save the chosen state slices to browser storage and restore them when the table mounts again.
+   *
+   * See the state management guide for more info:
+   * @link https://material-react-table.minii.dev/docs/guides/state-management
+   */
+  persistState?: MRT_PersistStateOptions;
   positionActionsColumn?: 'first' | 'last';
   positionCreatingRow?: 'bottom' | 'top' | number;
   positionExpandColumn?: 'first' | 'last';

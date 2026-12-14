@@ -2,7 +2,6 @@ import {
   type ChangeEvent,
   type MouseEvent,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -14,7 +13,11 @@ import Tooltip from '@mui/material/Tooltip';
 import { debounce } from '@mui/material/utils';
 import { MRT_FilterOptionMenu } from '../menus/MRT_FilterOptionMenu';
 import { type MRT_RowData, type MRT_TableInstance } from '../../types';
-import { parseFromValuesOrFunc, parseSlotProps } from '../../utils/utils';
+import {
+  parseFromValuesOrFunc,
+  parseSlotProps,
+  useIsomorphicLayoutEffect,
+} from '../../utils/utils';
 
 export interface MRT_GlobalFilterTextFieldProps<TData extends MRT_RowData>
   extends TextFieldProps<'standard'> {
@@ -33,7 +36,7 @@ export const MRT_GlobalFilterTextField = <TData extends MRT_RowData>({
       manualFiltering,
       muiSearchTextFieldProps,
     },
-    refs: { searchInputRef },
+    refs: { isRestoringPersistedState, searchInputRef },
     setGlobalFilter,
     state,
   } = table;
@@ -50,7 +53,7 @@ export const MRT_GlobalFilterTextField = <TData extends MRT_RowData>({
     textFieldProps.slotProps?.htmlInput,
   );
 
-  const isMounted = useRef(false);
+  const syncedGlobalFilter = useRef(globalFilter);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [searchValue, setSearchValue] = useState(globalFilter ?? '');
 
@@ -78,19 +81,20 @@ export const MRT_GlobalFilterTextField = <TData extends MRT_RowData>({
     setGlobalFilter(undefined);
   };
 
-  useEffect(() => {
-    if (isMounted.current) {
-      if (globalFilter === undefined) {
-        handleClear();
-      } else {
-        setSearchValue(globalFilter);
-      }
+  useIsomorphicLayoutEffect(() => {
+    if (syncedGlobalFilter.current === globalFilter) return;
+    syncedGlobalFilter.current = globalFilter;
+    if (globalFilter === undefined) {
+      handleClear();
+    } else {
+      setSearchValue(globalFilter);
     }
-    isMounted.current = true;
   }, [globalFilter]);
 
   return (
     <Collapse
+      enter={!isRestoringPersistedState.current}
+      exit={!isRestoringPersistedState.current}
       in={showGlobalFilter}
       mountOnEnter
       orientation="horizontal"

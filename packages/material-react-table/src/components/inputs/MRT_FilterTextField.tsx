@@ -3,7 +3,6 @@ import {
   type MouseEvent,
   type SyntheticEvent,
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from 'react';
@@ -38,6 +37,7 @@ import {
   getValueAndLabel,
   parseFromValuesOrFunc,
   parseSlotProps,
+  useIsomorphicLayoutEffect,
 } from '../../utils/utils';
 
 export interface MRT_FilterTextFieldProps<TData extends MRT_RowData>
@@ -249,7 +249,7 @@ export const MRT_FilterTextField = <TData extends MRT_RowData>({
 
   const isMounted = useRef(false);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (isMounted.current) {
       const filterValue = column.getFilterValue();
       if (filterValue === undefined) {

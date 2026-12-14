@@ -170,6 +170,36 @@ const skill = textOf(
   }),
 );
 assert.match(skill, /name: migrate-v3-to-v4/);
+const persistOption = textOf(
+  await client.callTool({
+    name: 'get_mrt_api',
+    arguments: { name: 'persistState' },
+  }),
+);
+assert.match(persistOption, /### persistState/);
+assert.match(persistOption, /Category: tableOptions/);
+const persistReset = textOf(
+  await client.callTool({
+    name: 'get_mrt_api',
+    arguments: { name: 'resetPersistedState' },
+  }),
+);
+assert.match(persistReset, /### resetPersistedState/);
+assert.match(persistReset, /Category: tableInstanceAPIs/);
+const stateGuide = textOf(
+  await client.callTool({
+    name: 'get_mrt_guide',
+    arguments: { name: 'state-management' },
+  }),
+);
+assert.match(stateGuide, /persistState/);
+const stateSkill = textOf(
+  await client.callTool({
+    name: 'get_mrt_skill',
+    arguments: { name: 'state-and-server-data' },
+  }),
+);
+assert.match(stateSkill, /persistState/);
 
 await client.close();
 console.log(`smoke test passed: ${tools.length} tools`);

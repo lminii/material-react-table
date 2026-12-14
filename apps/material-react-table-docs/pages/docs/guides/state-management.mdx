@@ -22,7 +22,9 @@ See the [State Options API Docs](/docs/api/state-options) for more information o
 
 ### Relevant Table Options
 
-<TableOptionsTable onlyOptions={new Set(['initialState', 'state'])} />
+<TableOptionsTable
+  onlyOptions={new Set(['initialState', 'persistState', 'state'])}
+/>
 
 ### Populate Initial State
 
@@ -169,6 +171,36 @@ return <MaterialReactTable table={table} />;
 
 ### Persistent State
 
-Persistent state is not a built-in feature of Material React Table, but it is an easy feature to implement yourself using the above patterns with the `state` table option and the `on[StateName]Change` callbacks. Here is an example of how you might implement persistent state using `sessionStorage`:
+Set the `persistState` table option to save parts of the table state in browser storage.
+The table restores them the next time it mounts.
+`key` is required. Use a different key for each table.
+
+```jsx
+const table = useMaterialReactTable({
+  columns,
+  data,
+  persistState: {
+    key: 'users-table',
+    slices: ['columnOrder', 'columnVisibility', 'density', 'sorting'], //optional
+    storage: 'sessionStorage', //optional, defaults to 'localStorage'
+  },
+});
+```
+
+The default `slices` are `columnOrder`, `columnPinning`, `columnSizing`, `columnVisibility`, `density`, and `sorting`.
+You can also add `columnFilterFns`, `columnFilters`, `globalFilter`, `globalFilterFn`, `grouping`, `pagination`, `showColumnFilters`, and `showGlobalFilter`.
+
+- The table reads storage after it mounts, so server rendering works without a hydration mismatch. With server rendering, the first paint shows the default state.
+- Saved state does not change `initialState`. `table.resetSorting()` and the other reset APIs still go back to your initial state.
+- If you control a slice with `state` and its `on[StateName]Change` callback, the table passes the saved value to your callback when it mounts.
+- Your callback can get an updater function, so pass the value on to your state setter.
+- `pagination` restores only the page size.
+- Column filters with a date or time `filterVariant` are not restored, because storage cannot keep `Date` values.
+- Saved values for columns that no longer exist, or that can no longer sort, filter, pin, resize, hide, or group, are ignored.
+- With ranked global filter results (`enableGlobalFilterRankedResults`, on by default), a restored sort is kept when the table mounts with a global filter, and a new global filter value still clears the sort.
+- The table reads `persistState` once, when it mounts.
+- Call `table.resetPersistedState()` to reset the saved slices to their initial values.
+
+Here is an example that saves filters, column visibility, density, the global filter, and sorting in `sessionStorage`:
 
 <PersistentStateExample />

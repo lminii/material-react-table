@@ -1746,6 +1746,17 @@ export const tableOptions: TableOption[] = [
     type: 'boolean',
   },
   {
+    tableOption: 'persistState',
+    defaultValue: '',
+    description:
+      "Saves the chosen state slices to browser storage under `key` and restores them when the table mounts again. `slices` defaults to `['columnOrder', 'columnPinning', 'columnSizing', 'columnVisibility', 'density', 'sorting']`. `storage` defaults to `'localStorage'`. Stored values that no longer match the columns are ignored.",
+    link: '/docs/guides/state-management#persistent-state',
+    linkText: 'MRT State Management Docs',
+    required: false,
+    source: 'MRT',
+    type: "{ key: string; slices?: MRT_PersistStateSlice[]; storage?: 'localStorage' | 'sessionStorage' }",
+  },
+  {
     tableOption: 'positionActionsColumn',
     defaultValue: '',
     description: '',

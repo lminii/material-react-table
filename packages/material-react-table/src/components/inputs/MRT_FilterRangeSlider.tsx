@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import FormHelperText from '@mui/material/FormHelperText';
 import Slider, { type SliderProps } from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
@@ -7,7 +7,10 @@ import {
   type MRT_RowData,
   type MRT_TableInstance,
 } from '../../types';
-import { parseFromValuesOrFunc } from '../../utils/utils';
+import {
+  parseFromValuesOrFunc,
+  useIsomorphicLayoutEffect,
+} from '../../utils/utils';
 
 export interface MRT_FilterRangeSliderProps<TData extends MRT_RowData>
   extends SliderProps {
@@ -61,7 +64,7 @@ export const MRT_FilterRangeSlider = <TData extends MRT_RowData>({
     }
   };
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (isMounted.current) {
       if (columnFilterValue === undefined) {
         setFilterValues([min, max]);

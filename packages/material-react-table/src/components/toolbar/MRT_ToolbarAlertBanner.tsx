@@ -36,7 +36,7 @@ export const MRT_ToolbarAlertBanner = <TData extends MRT_RowData>({
       renderToolbarAlertBannerContent,
       rowCount,
     },
-    refs: { tablePaperRef },
+    refs: { isRestoringPersistedState, tablePaperRef },
     state,
   } = table;
   const { density, grouping, rowSelection, showAlertBanner } = state;
@@ -111,6 +111,8 @@ export const MRT_ToolbarAlertBanner = <TData extends MRT_RowData>({
 
   return (
     <Collapse
+      enter={!isRestoringPersistedState.current}
+      exit={!isRestoringPersistedState.current}
       in={showAlertBanner || !!selectedAlert || !!groupedAlert}
       timeout={stackAlertBanner ? 200 : 0}
     >

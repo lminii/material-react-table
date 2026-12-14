@@ -14,7 +14,9 @@ export interface MRT_TableRefs {
   bottomToolbarRef: RefObject<HTMLDivElement | null>;
   editInputRefs: RefObject<null | Record<string, HTMLInputElement>>;
   filterInputRefs: RefObject<null | Record<string, HTMLInputElement>>;
+  isRestoringPersistedState: RefObject<boolean>;
   lastSelectedRowId: RefObject<null | string>;
+  persistedSort: RefObject<undefined | { globalFilter: unknown }>;
   searchInputRef: RefObject<HTMLInputElement | null>;
   tableContainerRef: RefObject<HTMLDivElement | null>;
   tableFooterRef: RefObject<HTMLTableSectionElement | null>;
@@ -47,7 +49,9 @@ export const mrtRefsFeature: TableFeature = {
       bottomToolbarRef: { current: null },
       editInputRefs: { current: {} },
       filterInputRefs: { current: {} },
+      isRestoringPersistedState: { current: false },
       lastSelectedRowId: { current: null },
+      persistedSort: { current: undefined },
       searchInputRef: { current: null },
       tableContainerRef: { current: null },
       tableFooterRef: { current: null },

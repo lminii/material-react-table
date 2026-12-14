@@ -73,6 +73,8 @@ const table = useMaterialReactTable({
 
 `columnOrder` is an array of column ids (`accessorKey` or `id`). Include the display column ids you enable (`mrt-row-select`, `mrt-row-actions`, `mrt-row-expand`, `mrt-row-numbers`, `mrt-row-drag`, `mrt-row-pin`) at the position you want; missing ones are appended at the start or end. If the array length does not match the column count MRT regenerates it, so `initialState.columnOrder` is enough when you only need a default. A dropped column is also pinned to the target column's pin position.
 
+To keep a user's column order across visits without managing state, set `persistState: { key: 'people-table' }`. `columnOrder` is in its default slices, and saved ids for removed columns are ignored. See `state-and-server-data`.
+
 ### Move rows between tables
 
 ```tsx

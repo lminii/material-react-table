@@ -22,7 +22,9 @@ export interface MRT_TableHeadCellFilterLabelProps<TData extends MRT_RowData>
   table: MRT_TableInstance<TData>;
 }
 
-export const MRT_TableHeadCellFilterLabel = <TData extends MRT_RowData = MRT_RowData>({
+export const MRT_TableHeadCellFilterLabel = <
+  TData extends MRT_RowData = MRT_RowData,
+>({
   header,
   table,
   ...rest
@@ -33,7 +35,7 @@ export const MRT_TableHeadCellFilterLabel = <TData extends MRT_RowData = MRT_Row
       icons: { FilterAltIcon },
       localization,
     },
-    refs: { filterInputRefs },
+    refs: { filterInputRefs, isRestoringPersistedState },
     setShowColumnFilters,
   } = table;
   const { column } = header;
@@ -105,6 +107,8 @@ export const MRT_TableHeadCellFilterLabel = <TData extends MRT_RowData = MRT_Row
   return (
     <>
       <Grow
+        enter={!isRestoringPersistedState.current}
+        exit={!isRestoringPersistedState.current}
         in={
           columnFilterDisplayMode === 'popover' ||
           (!!filterValue && !isRangeFilter) ||

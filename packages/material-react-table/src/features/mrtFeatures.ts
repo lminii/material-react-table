@@ -32,6 +32,7 @@ import { mrtFilterModesFeature } from './mrtFilterModesFeature';
 import { mrtFnsFeature } from './mrtFnsFeature';
 import { mrtFullScreenFeature } from './mrtFullScreenFeature';
 import { mrtLoadingFeature } from './mrtLoadingFeature';
+import { mrtPersistStateFeature } from './mrtPersistStateFeature';
 import { mrtRefsFeature } from './mrtRefsFeature';
 import { mrtRowDraggingFeature } from './mrtRowDraggingFeature';
 import { mrtStateCompatFeature } from './mrtStateCompatFeature';
@@ -72,6 +73,7 @@ export const mrtFeatures = tableFeatures({
   mrtFnsFeature,
   mrtFullScreenFeature,
   mrtLoadingFeature,
+  mrtPersistStateFeature,
   mrtRefsFeature,
   mrtRowDraggingFeature,
   mrtStateCompatFeature,

@@ -68,6 +68,9 @@ export const MRT_TablePaper = <TData extends MRT_RowData>({
         ...paperProps?.style,
       }}
       sx={(theme) => ({
+        '&[data-mrt-restoring] *': {
+          transition: 'none !important',
+        },
         backgroundColor: baseBackgroundColor,
         backgroundImage: 'unset',
         overflow: 'hidden',
