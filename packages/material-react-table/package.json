@@ -1,5 +1,5 @@
 {
-  "version": "4.0.1",
+  "version": "4.1.0",
   "license": "MIT",
   "name": "@lminii/material-react-table",
   "description": "Fork of material-react-table upgraded to Material UI V9 and TanStack React Table V9",
