@@ -7,6 +7,15 @@ import Head from 'next/head';
 
 ## MRT V4 Changelog
 
+### Version 4.2.0 - Unreleased
+
+- Added the `enableCellSelection` table and column option, which lets users select a box of cells with a drag or `Shift` + arrow keys, and copy it with `Ctrl/Cmd + C` into separate spreadsheet cells. It is off by default. See the [cell selection guide](/docs/guides/cell-selection)
+- Added the `enableMultiCellRangeSelection` table option, which lets users select more than one box
+- Added the `cellSelection` state, the `onCellSelectionChange` callback, and the `MRT_CellSelectionState` type
+- Fixed arrow, `Home`, `End`, and page keys moving the focus to another cell while the user types in a cell edit input or uses an edit select
+- Fixed `Ctrl/Cmd + C` in a cell edit input copying the saved cell value and not the selected text
+- Fixed the left and right arrow keys moving the focus in the wrong direction in right-to-left tables
+
 ### Version 4.1.0 - 2026-12-14
 
 - Added the `persistState` table option, which saves the chosen state slices to browser storage and restores them when the table mounts again. See the [state management guide](/docs/guides/state-management#persistent-state)
