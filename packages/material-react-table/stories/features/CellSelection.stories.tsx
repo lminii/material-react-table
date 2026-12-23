@@ -120,6 +120,19 @@ export const CellSelectionWithEditing = () => (
   />
 );
 
+export const CellSelectionWithSubRows = () => (
+  <MaterialReactTable
+    columns={columns}
+    data={data.slice(0, 3)}
+    enableCellSelection
+    enableExpanding
+    enablePagination={false}
+    getSubRows={(row) => (row === data[0] ? data.slice(3, 5) : undefined)}
+    initialState={{ expanded: true }}
+    paginateExpandedRows={false}
+  />
+);
+
 export const CellSelectionWithRankedGlobalFilter = () => (
   <MaterialReactTable
     columns={columns}

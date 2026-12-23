@@ -242,5 +242,8 @@ export const useMRT_TableOptions: <TData extends MRT_RowData>(
     selectAllMode,
     sortFns,
     ...rest,
+    //with manual pagination the expanded sub-rows are already in the row model,
+    //and TanStack 9 adds them to the display order again when this is `false`
+    ...(manualPagination && { paginateExpandedRows: true }),
   } as MRT_DefinedTableOptions<TData>;
 };
