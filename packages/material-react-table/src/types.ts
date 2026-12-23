@@ -8,6 +8,7 @@ import {
   type AccessorFn,
   type AggregationFnDef,
   type Cell,
+  type CellSelectionState,
   type Column,
   type ColumnDef,
   type ColumnFiltersState,
@@ -100,6 +101,8 @@ export type MRT_Cell<TData extends MRT_RowData, TValue = unknown> = Omit<
   column: MRT_Column<TData, TValue>;
   row: MRT_Row<TData>;
 };
+
+export type MRT_CellSelectionState = CellSelectionState;
 
 export type MRT_Column<TData extends MRT_RowData, TValue = unknown> = Omit<
   Column<MRT_Features, TData, TValue>,
@@ -784,6 +787,7 @@ export interface MRT_TableOptions<TData extends MRT_RowData>
     | 'columns'
     | 'data'
     | 'defaultColumn'
+    | 'enableCellSelection'
     | 'enableRowSelection'
     | 'expandRowsFn'
     | 'getRowId'
@@ -839,6 +843,7 @@ export interface MRT_TableOptions<TData extends MRT_RowData>
   enableBatchRowSelection?: boolean;
   enableBottomToolbar?: boolean;
   enableCellActions?: ((cell: MRT_Cell<TData>) => boolean) | boolean;
+  enableCellSelection?: ((cell: MRT_Cell<TData>) => boolean) | boolean;
   enableClickToCopy?:
     | 'context-menu'
     | ((cell: MRT_Cell<TData>) => 'context-menu' | boolean)

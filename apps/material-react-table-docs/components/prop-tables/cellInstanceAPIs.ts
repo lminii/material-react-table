@@ -46,6 +46,13 @@ export const cellInstanceAPIs: CellInstanceAPI[] = [
     linkText: 'TanStack Table Cell API Docs',
   },
   {
+    cellInstanceAPI: 'getIsSelected',
+    type: '() => boolean',
+    description: 'Checks whether the cell is in the cell selection.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+  },
+  {
     cellInstanceAPI: 'getValue',
     type: '() => any',
     description:

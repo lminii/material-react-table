@@ -12,6 +12,7 @@ import { useTheme } from '@mui/material/styles';
 import TableCell, { type TableCellProps } from '@mui/material/TableCell';
 import { MRT_CopyButton } from '../buttons/MRT_CopyButton';
 import { MRT_EditCellTextField } from '../inputs/MRT_EditCellTextField';
+import { MRT_TableBodyCellSelection } from './MRT_TableBodyCellSelection';
 import { MRT_TableBodyCellValue } from './MRT_TableBodyCellValue';
 import {
   type MRT_Cell,
@@ -23,6 +24,10 @@ import {
   isCellEditable,
   openEditingCell,
 } from '../../utils/cell.utils';
+import {
+  dropHiddenRanges,
+  isCellContentEvent,
+} from '../../utils/cellSelection.utils';
 import { getCommonMRTCellStyles } from '../../utils/style.utils';
 import { parseFromValuesOrFunc } from '../../utils/utils';
 
@@ -53,6 +58,7 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
       createDisplayMode,
       editDisplayMode,
       enableCellActions,
+      enableCellSelection,
       enableClickToCopy,
       enableColumnOrdering,
       enableColumnPinning,
@@ -193,6 +199,9 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
 
   const isRightClickable = parseFromValuesOrFunc(enableCellActions, cell);
 
+  const isSelectable =
+    !!enableCellSelection && cell.getCanSelect() && creatingRow?.id !== row.id;
+
   const cellValueProps = {
     cell,
     staticColumnIndex,
@@ -242,6 +251,38 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
     });
   };
 
+  const handleMouseDown = (event: MouseEvent<HTMLTableCellElement>) => {
+    tableCellProps?.onMouseDown?.(event);
+    const isMacRightClick =
+      event.ctrlKey && navigator.platform.toLowerCase().includes('mac');
+    if (
+      !isEditing &&
+      event.button === 0 &&
+      !isMacRightClick &&
+      !isCellContentEvent(event) &&
+      !(event.target as HTMLElement).closest('[draggable="true"]')
+    ) {
+      dropHiddenRanges(table);
+      cell.getSelectionStartHandler()(event);
+    }
+  };
+
+  //a native drag of a link or an image fires no `mouseup` to end the selection
+  const handleDragStart = (event: DragEvent<HTMLTableCellElement>) => {
+    tableCellProps?.onDragStart?.(event);
+    if (cell.table._isSelectingCells) event.preventDefault();
+  };
+
+  //not onMouseEnter: Chrome drops the `mouseout` event React derives it from
+  //when the pointer leaves a row and the `td:after` hover style is removed
+  const handleMouseOver = (event: MouseEvent<HTMLTableCellElement>) => {
+    tableCellProps?.onMouseOver?.(event);
+    if (event.buttons === 1 && cell.table._isSelectingCells) {
+      cell.getSelectionExtendHandler()(event);
+      event.currentTarget.focus({ preventScroll: true });
+    }
+  };
+
   return (
     <TableCell
       align={theme.direction === 'rtl' ? 'right' : 'left'}
@@ -254,6 +295,12 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onKeyDown={handleKeyDown}
+      {...(isSelectable && {
+        'data-cell-id': cell.id,
+        onDragStart: handleDragStart,
+        onMouseDown: handleMouseDown,
+        onMouseOver: handleMouseOver,
+      })}
       sx={(theme) => ({
         '&:hover': {
           outline:
@@ -290,6 +337,7 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
                 : '1.5rem',
 
         textOverflow: columnDefType !== 'display' ? 'ellipsis' : undefined,
+        userSelect: isSelectable && !isEditing ? 'none' : undefined,
         whiteSpace:
           row.getIsPinned() || density === 'compact' ? 'nowrap' : 'normal',
         ...getCommonMRTCellStyles({
@@ -341,6 +389,7 @@ export const MRT_TableBodyCell = <TData extends MRT_RowData>({
           )}
         </>
       )}
+      {isSelectable && <MRT_TableBodyCellSelection cell={cell} table={table} />}
     </TableCell>
   );
 };

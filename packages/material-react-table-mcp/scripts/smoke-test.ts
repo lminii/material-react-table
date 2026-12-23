@@ -200,6 +200,35 @@ const stateSkill = textOf(
   }),
 );
 assert.match(stateSkill, /persistState/);
+const cellOption = textOf(
+  await client.callTool({
+    name: 'get_mrt_api',
+    arguments: { name: 'enableCellSelection' },
+  }),
+);
+assert.match(cellOption, /### enableCellSelection/);
+assert.match(cellOption, /Category: tableOptions/);
+const cellGuide = textOf(
+  await client.callTool({
+    name: 'get_mrt_guide',
+    arguments: { name: 'cell-selection' },
+  }),
+);
+assert.match(cellGuide, /enableCellSelection/);
+const cellExample = textOf(
+  await client.callTool({
+    name: 'get_mrt_example',
+    arguments: { id: 'enable-cell-selection' },
+  }),
+);
+assert.match(cellExample, /enableCellSelection: true/);
+const cellSkill = textOf(
+  await client.callTool({
+    name: 'get_mrt_skill',
+    arguments: { name: 'customization' },
+  }),
+);
+assert.match(cellSkill, /enableCellSelection/);
 
 await client.close();
 console.log(`smoke test passed: ${tools.length} tools`);

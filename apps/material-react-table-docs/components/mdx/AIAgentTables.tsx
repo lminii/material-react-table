@@ -28,7 +28,7 @@ const skillData: SkillRow[] = [
   {
     skill: 'customization',
     loadFor:
-      'mui*Props, render* overrides, display columns, icons, and Material UI theming.',
+      'mui*Props, render* overrides, display columns, cell range selection, icons, and Material UI theming.',
   },
   {
     skill: 'composable-components',

@@ -1,4 +1,5 @@
 import {
+  cellSelectionFeature,
   columnFacetingFeature,
   columnFilteringFeature,
   columnGroupingFeature,
@@ -49,6 +50,7 @@ import { MRT_SortingFns } from '../fns/sortingFns';
  */
 export const mrtFeatures = tableFeatures({
   aggregationFns: MRT_AggregationFns,
+  cellSelectionFeature,
   columnFacetingFeature,
   columnFilteringFeature,
   columnGroupingFeature,

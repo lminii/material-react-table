@@ -34,6 +34,16 @@ export const tableOptions: TableOption[] = [
     type: 'boolean',
   },
   {
+    tableOption: 'autoResetCellSelection',
+    defaultValue: 'true',
+    description: 'Clears the cell selection when `data` changes.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    required: false,
+    source: 'TanStack Table',
+    type: 'boolean',
+  },
+  {
     tableOption: 'autoResetExpanded',
     defaultValue: '',
     description:
@@ -452,6 +462,17 @@ export const tableOptions: TableOption[] = [
     type: 'boolean',
   },
   {
+    tableOption: 'enableMultiCellRangeSelection',
+    defaultValue: 'false',
+    description:
+      'With `enableCellSelection`, lets users add or remove more boxes with Ctrl/Cmd + drag.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    required: false,
+    source: 'MRT',
+    type: 'boolean',
+  },
+  {
     tableOption: 'enableMultiRemove',
     defaultValue: '',
     description: '',
@@ -520,6 +541,17 @@ export const tableOptions: TableOption[] = [
     linkText: '',
     required: false,
     source: '',
+    type: '((cell: MRT_Cell<TData>) => boolean) | boolean',
+  },
+  {
+    tableOption: 'enableCellSelection',
+    defaultValue: 'false',
+    description:
+      'Lets users select a box of cells with a drag or Shift + arrow keys, and copy it with Ctrl/Cmd + C as text that spreadsheets paste into separate cells. Pass a function to decide per cell.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    required: false,
+    source: 'MRT',
     type: '((cell: MRT_Cell<TData>) => boolean) | boolean',
   },
   {
@@ -1388,6 +1420,17 @@ export const tableOptions: TableOption[] = [
     required: false,
     source: 'Material UI',
     type: 'BoxProps | ({ table }) => BoxProps',
+  },
+  {
+    tableOption: 'onCellSelectionChange',
+    defaultValue: '',
+    description:
+      'If provided, this function is called with an updater function when `state.cellSelection` changes. You must then pass the state back in `state.cellSelection`. A drag calls it once per cell crossed.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    required: false,
+    source: 'TanStack Table',
+    type: 'OnChangeFn<MRT_CellSelectionState>',
   },
   {
     tableOption: 'onColumnFiltersChange',

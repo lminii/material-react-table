@@ -1,7 +1,7 @@
 ---
 name: customization
 description: >
-  Style and extend Material React Table V4 through mui*Props objects and callbacks, the sx prop, Material UI V9 slotProps on text fields, render* slots for toolbars, row actions, detail panels and empty states, displayColumnDefOptions, icons, and localization. Load for theming, conditional row or cell styling, custom toolbar buttons, or replacing built-in display columns.
+  Style and extend Material React Table V4 through mui*Props objects and callbacks, the sx prop, Material UI V9 slotProps on text fields, render* slots for toolbars, row actions, detail panels and empty states, displayColumnDefOptions, icons, and localization, and enable cell range selection and copy with enableCellSelection. Load for theming, conditional row or cell styling, custom toolbar buttons, or replacing built-in display columns.
 metadata:
   type: framework
   library: '@lminii/material-react-table'
@@ -14,6 +14,7 @@ sources:
   - 'lminii/material-react-table:apps/material-react-table-docs/pages/docs/guides/display-columns.mdx'
   - 'lminii/material-react-table:apps/material-react-table-docs/pages/docs/guides/toolbar-customization.mdx'
   - 'lminii/material-react-table:apps/material-react-table-docs/pages/docs/guides/row-actions.mdx'
+  - 'lminii/material-react-table:apps/material-react-table-docs/pages/docs/guides/cell-selection.mdx'
   - 'lminii/material-react-table:MIGRATION.md'
 ---
 
@@ -102,6 +103,18 @@ displayColumnDefOptions: {
 ```
 
 Display column ids are `mrt-row-actions`, `mrt-row-drag`, `mrt-row-expand`, `mrt-row-numbers`, `mrt-row-pin`, `mrt-row-select`, and `mrt-row-spacer`. They exist only when the matching feature is enabled.
+
+### Cell range selection and copy
+
+```tsx
+const table = useMaterialReactTable({
+  columns,
+  data,
+  enableCellSelection: true,
+})
+```
+
+Users drag or press Shift + arrow keys to select a box, and Ctrl/Cmd + C copies the raw cell.getValue() values as tab-separated text. It is off by default. Set enableCellSelection: false on a column to leave it out, and call table.resetCellSelection(true) to clear the box. Do not write your own mouse handlers or clipboard code for this.
 
 ### Icons and localization
 

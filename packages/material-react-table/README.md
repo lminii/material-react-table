@@ -71,6 +71,7 @@ _**Fully Fleshed out [Docs](https://material-react-table.minii.dev/docs/guides#g
 - [x] Advanced TypeScript Generics Support (TypeScript Optional)
 - [x] Aggregation and Grouping (Sum, Average, Count, etc.)
 - [x] Cell Actions (Right-click Context Menu)
+- [x] Cell Range Selection and Copy (Drag, Shift + Arrows, Ctrl + C)
 - [x] Click To Copy Cell Values
 - [x] Column Action Dropdown Menu
 - [x] Column Hiding

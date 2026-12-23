@@ -11,7 +11,7 @@ Full documentation for AI agents, including the MCP server, lives on the [AI Age
 | Skill | Load it for |
 | --- | --- |
 | `getting-started` | Installing V4, defining columns, the `useMaterialReactTable` plus `table` prop pattern, and the sub-component exports. |
-| `customization` | `mui*Props`, `render*` overrides, display columns, icons, and Material UI theming. |
+| `customization` | `mui*Props`, `render*` overrides, display columns, cell range selection, icons, and Material UI theming. |
 | `composable-components` | Building a custom layout from the exported `MRT_*` components. |
 | `state-and-server-data` | Controlled state, `on*Change` callbacks, `persistState`, `manual*` options, `rowCount`, and TanStack Query integration. |
 | `editing` | The five edit display modes, create rows, validation, and saving to a server. |

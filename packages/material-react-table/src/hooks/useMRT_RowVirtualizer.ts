@@ -20,6 +20,7 @@ export const useMRT_RowVirtualizer = <
   const {
     getRowModel,
     options: {
+      enableCellSelection,
       enableRowVirtualization,
       renderDetailPanel,
       rowVirtualizerInstanceRef,
@@ -28,7 +29,7 @@ export const useMRT_RowVirtualizer = <
     refs: { tableContainerRef },
     state,
   } = table;
-  const { density, draggingRow, expanded } = state;
+  const { cellSelection, density, draggingRow, expanded } = state;
 
   if (!enableRowVirtualization) return undefined;
 
@@ -47,6 +48,17 @@ export const useMRT_RowVirtualizer = <
         : undefined,
     [realRows, draggingRow?.id],
   );
+
+  //keep the row with the DOM focus mounted, so Ctrl+C still works after a scroll
+  const focusRowId = enableCellSelection
+    ? cellSelection[cellSelection.length - 1]?.focusRowId
+    : undefined;
+  const focusRowIndex = useMemo(() => {
+    if (focusRowId === undefined) return undefined;
+    const index = realRows.findIndex((r) => r.id === focusRowId);
+    return renderDetailPanel ? index * 2 : index;
+  }, [realRows, focusRowId, renderDetailPanel]);
+  const extraRowIndex = draggingRowIndex ?? focusRowIndex;
 
   const rowCount = realRows.length;
 
@@ -70,9 +82,9 @@ export const useMRT_RowVirtualizer = <
     overscan: 4,
     rangeExtractor: useCallback(
       (range: Range) => {
-        return extraIndexRangeExtractor(range, draggingRowIndex);
+        return extraIndexRangeExtractor(range, extraRowIndex);
       },
-      [draggingRowIndex],
+      [extraRowIndex],
     ),
     ...rowVirtualizerProps,
   }) as unknown as MRT_RowVirtualizer<TScrollElement, TItemElement>;

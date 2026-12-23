@@ -63,7 +63,7 @@
     },
     {
       "path": "dist/index.mjs",
-      "limit": "66 KB"
+      "limit": "70 KB"
     }
   ],
   "engines": {

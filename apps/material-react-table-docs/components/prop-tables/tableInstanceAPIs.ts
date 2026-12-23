@@ -521,6 +521,21 @@ export const tableInstanceAPIs: TableInstanceAPI[] = [
     linkText: 'TanStack Table Row Models Docs',
   },
   {
+    tableInstanceAPI: 'getSelectedCellCount',
+    type: '() => number',
+    description: 'Returns the number of selected cells.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+  },
+  {
+    tableInstanceAPI: 'getSelectedCellRangesData',
+    type: '() => Array<Array<Array<unknown>>>',
+    description:
+      'Returns the raw values of each selected range as rows of cells.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+  },
+  {
     tableInstanceAPI: 'getSelectedRowModel',
     type: '() => MRT_RowModel<TData>',
     description: 'Builds a selected-row model from the core row model.',
@@ -650,6 +665,14 @@ export const tableInstanceAPIs: TableInstanceAPI[] = [
     linkText: 'TanStack Table Instance Docs',
   },
   {
+    tableInstanceAPI: 'resetCellSelection',
+    type: '(defaultState?: boolean) => void',
+    description:
+      'Resets the cell selection to `initialState.cellSelection`. Pass `true` to clear it.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+  },
+  {
     tableInstanceAPI: 'resetColumnFilters',
     type: '(defaultState?: boolean) => void',
     description:
@@ -776,6 +799,13 @@ export const tableInstanceAPIs: TableInstanceAPI[] = [
       'Resets `sorting` to `initialState.sorting`. Pass `true` to ignore initial state and reset to `[]`.',
     link: 'https://tanstack.com/table/v9/docs/framework/react/guide/sorting',
     linkText: 'TanStack Table Sorting Docs',
+  },
+  {
+    tableInstanceAPI: 'setCellSelection',
+    type: '(updater: Updater<MRT_CellSelectionState>) => void',
+    description: 'Sets the cell selection state.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
   },
   {
     tableInstanceAPI: 'setColumnFilterFns',

@@ -167,6 +167,17 @@ export const columnOptions: ColumnOption[] = [
     type: "boolean | 'context-menu' | ((cell: MRT_Cell<TData>) => 'context-menu' | boolean)",
   },
   {
+    columnOption: 'enableCellSelection',
+    defaultValue: '',
+    description:
+      'Set to `false` to keep this column out of cell selection and out of the copied text.',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    required: false,
+    source: 'MRT',
+    type: 'boolean',
+  },
+  {
     columnOption: 'enableColumnActions',
     defaultValue: '',
     description: 'Enable or disable column actions for this column.',

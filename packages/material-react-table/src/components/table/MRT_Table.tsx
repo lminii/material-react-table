@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import Table, { type TableProps } from '@mui/material/Table';
 import { useMRT_ColumnVirtualizer } from '../../hooks/useMRT_ColumnVirtualizer';
 import { Memo_MRT_TableBody, MRT_TableBody } from '../body/MRT_TableBody';
+import { MRT_CellSelectionContext } from '../body/MRT_TableBodyCellSelection';
 import { MRT_TableFooter } from '../footer/MRT_TableFooter';
 import { MRT_TableHead } from '../head/MRT_TableHead';
 import { type MRT_RowData, type MRT_TableInstance } from '../../types';
@@ -30,8 +31,13 @@ export const MRT_Table = <TData extends MRT_RowData>({
     },
     state,
   } = table;
-  const { columnResizing, columnSizing, columnVisibility, isFullScreen } =
-    state;
+  const {
+    cellSelection,
+    columnResizing,
+    columnSizing,
+    columnVisibility,
+    isFullScreen,
+  } = state;
 
   const tableProps = {
     ...parseFromValuesOrFunc(muiTableProps, { table }),
@@ -73,11 +79,15 @@ export const MRT_Table = <TData extends MRT_RowData>({
     >
       {!!Caption && <caption>{Caption}</caption>}
       {enableTableHead && <MRT_TableHead {...commonTableGroupProps} />}
-      {memoMode === 'table-body' || columnResizing.isResizingColumn ? (
-        <Memo_MRT_TableBody {...commonTableGroupProps} />
-      ) : (
-        <MRT_TableBody {...commonTableGroupProps} />
-      )}
+      <MRT_CellSelectionContext.Provider
+        value={cellSelection.length ? state : null}
+      >
+        {memoMode === 'table-body' || columnResizing.isResizingColumn ? (
+          <Memo_MRT_TableBody {...commonTableGroupProps} />
+        ) : (
+          <MRT_TableBody {...commonTableGroupProps} />
+        )}
+      </MRT_CellSelectionContext.Provider>
       {enableTableFooter && <MRT_TableFooter {...commonTableGroupProps} />}
     </Table>
   );

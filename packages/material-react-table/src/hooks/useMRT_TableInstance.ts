@@ -38,6 +38,7 @@ import {
   showRowSelectionColumn,
   showRowSpacerColumn,
 } from '../utils/displayColumn.utils';
+import { getIsRankingRows, getMRT_Rows } from '../utils/row.utils';
 
 /**
  * The MRT hook that wraps the TanStack useTable hook and adds additional functionality
@@ -175,6 +176,15 @@ export const useMRT_TableInstance = <TData extends MRT_RowData>(
   } as any) as unknown as MRT_TableInstance<TData>;
 
   tableRef.current = table;
+
+  //ranked rows are sorted in place, so sort them before cell selection caches
+  //the row indexes
+  const prePaginatedRows = table.getPrePaginatedRowModel().rows;
+  const isRankingRows =
+    !!tableOptions.enableCellSelection && !!getIsRankingRows(table);
+  useMemo(() => {
+    if (isRankingRows) getMRT_Rows(table, true);
+  }, [isRankingRows, prePaginatedRows]);
 
   useMRT_Effects(table);
   useMRT_PersistState(table);

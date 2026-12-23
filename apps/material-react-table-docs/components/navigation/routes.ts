@@ -632,6 +632,10 @@ export const routes: Array<RouteItem> = [
             href: '/docs/guides/click-to-copy',
             label: 'Click to Copy',
           },
+          {
+            href: '/docs/guides/cell-selection',
+            label: 'Cell Selection (Range Copy)',
+          },
         ],
       },
     ],

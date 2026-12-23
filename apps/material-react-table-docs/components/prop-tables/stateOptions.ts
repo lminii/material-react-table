@@ -21,6 +21,16 @@ export const stateOptions: StateOption[] = [
     type: 'MRT_Row',
   },
   {
+    defaultValue: '[]',
+    description:
+      'the selected cell ranges, each stored as its two corner cells',
+    link: '/docs/guides/cell-selection',
+    linkText: 'MRT Cell Selection Docs',
+    source: 'TanStack Table',
+    stateOption: 'cellSelection',
+    type: 'Array<{ anchorRowId: string; anchorColumnId: string; focusRowId: string; focusColumnId: string; operation?: "include" | "exclude" }>',
+  },
+  {
     defaultValue: '{}',
     description:
       'an array of objects with id and value properties, representing the current filter values for each column',

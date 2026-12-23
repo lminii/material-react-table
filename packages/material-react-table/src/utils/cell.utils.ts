@@ -1,4 +1,10 @@
 import {
+  extendCellSelection,
+  getSelectedCellsText,
+  isCellContentEvent,
+  isSelectionFocusCell,
+} from './cellSelection.utils';
+import {
   getMRT_RowSelectionHandler,
   getMRT_SelectAllHandler,
 } from './row.utils';
@@ -15,6 +21,24 @@ const isWinCtrlMacMeta = (event: React.KeyboardEvent<HTMLTableCellElement>) => {
     (event.ctrlKey && navigator.platform.toLowerCase().includes('win')) ||
     (event.metaKey && navigator.platform.toLowerCase().includes('mac'))
   );
+};
+
+//layouts without Latin letters report their own letter for the C key
+const isCopyKey = (event: React.KeyboardEvent<HTMLTableCellElement>) =>
+  !event.shiftKey &&
+  !event.altKey &&
+  (event.key.toLowerCase() === 'c' ||
+    (event.code === 'KeyC' && !/[a-z]/i.test(event.key)));
+
+//columns are laid out by the CSS direction, which can differ from the theme
+const getLogicalKey = (event: React.KeyboardEvent<HTMLTableCellElement>) => {
+  if (
+    ['ArrowLeft', 'ArrowRight'].includes(event.key) &&
+    getComputedStyle(event.currentTarget).direction === 'rtl'
+  ) {
+    return event.key === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+  }
+  return event.key;
 };
 
 export const isCellEditable = <TData extends MRT_RowData>({
@@ -81,10 +105,60 @@ export const cellKeyboardShortcuts = <TData extends MRT_RowData = MRT_RowData>({
   table: MRT_TableInstance<TData>;
 }) => {
   if (!table.options.enableKeyboardShortcuts) return;
-  if (event.isPropagationStopped()) return;
+  if (event.isPropagationStopped() || isCellContentEvent(event)) return;
   const currentCell = event.currentTarget;
 
-  if (cellValue && isWinCtrlMacMeta(event) && event.key === 'c') {
+  if (
+    cell &&
+    table.options.enableCellSelection &&
+    table.getState().creatingRow?.id !== cell.row.id
+  ) {
+    const hasSelectedCells = table.getSelectedCellCount() > 0;
+    if (
+      hasSelectedCells &&
+      (cell.getIsSelected() || isSelectionFocusCell(cell, table)) &&
+      (event.ctrlKey || event.metaKey) &&
+      isCopyKey(event)
+    ) {
+      event.preventDefault();
+      navigator.clipboard.writeText(getSelectedCellsText(table));
+      return;
+    }
+    if (hasSelectedCells && event.key === 'Escape') {
+      event.stopPropagation();
+      table.resetCellSelection(true);
+      return;
+    }
+    if (
+      event.shiftKey &&
+      event.key.startsWith('Arrow') &&
+      cell.getCanSelect() &&
+      table.options.enableCellRangeSelection !== false
+    ) {
+      event.preventDefault();
+      const nextCell = extendCellSelection({
+        arrowKey: getLogicalKey(event),
+        cell,
+        table,
+      });
+      if (nextCell) {
+        const tableElement = currentCell.closest('table');
+        //row virtualization can mount the next cell only after the state update
+        queueMicrotask(() => {
+          Array.from(
+            tableElement?.querySelectorAll<HTMLElement>(
+              `[data-cell-id="${CSS.escape(nextCell.id)}"]`,
+            ) ?? [],
+          )
+            .find((element) => element.closest('table') === tableElement)
+            ?.focus();
+        });
+      }
+      return;
+    }
+  }
+
+  if (cellValue && isWinCtrlMacMeta(event) && isCopyKey(event)) {
     navigator.clipboard.writeText(cellValue);
   } else if ([' ', 'Enter'].includes(event.key)) {
     if (cell?.column?.id === 'mrt-row-select') {
@@ -200,7 +274,7 @@ export const cellKeyboardShortcuts = <TData extends MRT_RowData = MRT_RowData>({
       ) as HTMLElement | undefined;
     };
 
-    switch (event.key) {
+    switch (getLogicalKey(event)) {
       case 'ArrowDown':
         nextCell = findAdjacentCell(currentIndex, 'f');
         break;
@@ -228,6 +302,9 @@ export const cellKeyboardShortcuts = <TData extends MRT_RowData = MRT_RowData>({
     }
 
     if (nextCell) {
+      if (table.getState().cellSelection.length) {
+        table.resetCellSelection(true);
+      }
       nextCell.focus();
     }
   }

@@ -1,0 +1,99 @@
+import Head from 'next/head';
+import TableOptionsTable from '../../../components/prop-tables/TableOptionsTable';
+import ColumnOptionsTable from '../../../components/prop-tables/ColumnOptionsTable';
+import StateOptionsTable from '../../../components/prop-tables/StateOptionsTable';
+import Example from '../../../examples/enable-cell-selection';
+
+<Head>
+  <title>Cell Selection Guide - Material React Table V4 Docs</title>
+  <meta
+    name="description"
+    content="How to let users select a range of cells and copy it to a spreadsheet in Material React Table"
+  />
+</Head>
+
+## Cell Selection Feature Guide
+
+Material React Table can let a user select a box of cells and copy it.
+The copied text pastes into separate cells in Excel and Google Sheets.
+This feature is off by default.
+
+### Relevant Table Options
+
+<TableOptionsTable
+  onlyOptions={
+    new Set([
+      'autoResetCellSelection',
+      'enableCellSelection',
+      'enableKeyboardShortcuts',
+      'enableMultiCellRangeSelection',
+      'onCellSelectionChange',
+    ])
+  }
+/>
+
+### Relevant Column Options
+
+<ColumnOptionsTable onlyOptions={new Set(['enableCellSelection'])} />
+
+### Relevant State Options
+
+<StateOptionsTable onlyOptions={new Set(['cellSelection'])} />
+
+### Enable Cell Selection
+
+```jsx
+const table = useMaterialReactTable({
+  columns,
+  data,
+  enableCellSelection: true,
+});
+```
+
+<Example />
+
+### Mouse and Keyboard
+
+- Drag over cells to select a box. `Shift` + click extends the box to a cell.
+- `Shift` + an arrow key extends the box by one cell.
+- `Ctrl/Cmd + C` copies the box.
+- `Escape`, or an arrow key without `Shift`, clears the box.
+
+The keys need `enableKeyboardShortcuts`, which is on by default.
+Users cannot select text inside selectable cells with the mouse, except in an input or a cell in edit mode.
+A box can include cells in edit mode, but a drag cannot start in one.
+
+### Turn It Off for Some Cells
+
+Set `enableCellSelection: false` on a column to leave the column out of the selection and the copied text.
+Pass a function to the table option to decide per cell. A cell that is turned off is copied as an empty cell.
+
+```jsx
+const table = useMaterialReactTable({
+  columns,
+  data,
+  enableCellSelection: (cell) => !cell.row.original.isPrivate,
+});
+```
+
+### What Is Copied
+
+- The copied value is the raw value from `cell.getValue()`. The output of a custom `Cell` render is not used.
+- `Date` values are copied as `YYYY-MM-DD HH:mm:ss` in local time, or `YYYY-MM-DD` at midnight.
+- `null` and `undefined` are copied as empty cells.
+- A cell of a grouped row that shows no value is copied as an empty cell.
+- Headers and display columns, such as row numbers and row actions, are not copied.
+
+### Select More Than One Box
+
+Set `enableMultiCellRangeSelection: true` to let users add or remove a box with `Ctrl/Cmd` + drag.
+All boxes are copied as one block, and cells between the boxes are empty.
+
+### Good to Know
+
+- A box is stored as its two corner cells. If the user sorts or filters, the cells between the corners can change. Call `table.resetCellSelection(true)` to clear the box.
+- A box can include rows on other pages. With row pinning, a box follows the row order of the table and not the pinned position.
+- The box is cleared when `data` changes. Set `autoResetCellSelection: false` to keep it.
+- A drag inside one row ends with a `click` event on that row. If your rows have an `onClick` handler, ignore the click when `table.getSelectedCellCount() > 1`.
+- With column virtualization, the last selected cell must be on screen when the user presses `Ctrl/Cmd + C`.
+- The colors come from `selectedRowBackgroundColor` and `cellNavigationOutlineColor` in the `mrtTheme` table option.
